@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WINTR — The Glow-Up Blueprint</title>
+<meta name="description" content="Wintr's 90-day glow-up coaching program: physique, skin and grooming, confidence. Applications reviewed personally.">
+<meta property="og:title" content="WINTR — The Glow-Up Blueprint">
+<meta property="og:description" content="From barely getting by to 142K followers. 90 days. Your turn.">
+<meta property="og:image" content="photos/hero.jpg">
+<meta name="theme-color" content="#06080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E❄️%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="photos/hero.jpg">
+<link rel="stylesheet" href="assets/brand.css">
+<style>
+.is-loading body{overflow:hidden}
+
+/* ---------- PRELOADER ---------- */
+.loader{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;
+  transition:clip-path 1.1s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+.loader.done{clip-path:inset(0 0 100% 0)}
+.loader-flash{position:relative;height:min(80svh,calc(88vw * 1.25));aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.loader-flash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.loader-flash img.on{opacity:1}
+.loader-count{position:absolute;z-index:2;right:max(24px,calc((100vw - 1240px)/2));bottom:28px;font:850 clamp(64px,12vw,180px)/.8 var(--display);font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.loader-name{position:absolute;z-index:2;left:max(24px,calc((100vw - 1240px)/2));bottom:36px;font:600 12px/1.6 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.loader-name b{color:var(--ink)}
+
+/* ---------- CURTAIN (page transition) ---------- */
+.curtain{position:fixed;inset:0;z-index:290;background:var(--ice);pointer-events:none;transform:translateY(100%);transition:transform .75s cubic-bezier(.76,0,.24,1)}
+.curtain.go{transform:translateY(0)}
+
+/* ---------- CURSOR ---------- */
+.has-cursor,.has-cursor *{cursor:none!important}
+.cursor{position:fixed;left:0;top:0;z-index:280;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;
+  transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background .3s}
+.cursor.link{width:56px;height:56px;margin:-28px 0 0 -28px}
+.cursor.label{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--ice);mix-blend-mode:normal}
+.cursor span{position:absolute;inset:0;display:grid;place-items:center;font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--bg);opacity:0;transition:opacity .2s}
+.cursor.label span{opacity:1}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px max(24px,calc((100vw - 1240px)/2));color:var(--ink);transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:var(--bg);padding-block:16px;border-color:var(--line)}
+.logo{font:850 22px/1 var(--display);font-stretch:125%;letter-spacing:.02em;text-decoration:none}
+.nav-links{display:flex;gap:34px;font:500 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.nav-links a,.nav-apply{text-decoration:none;position:relative;overflow:hidden;display:inline-block;line-height:1.25;height:1.25em;padding:0}
+.roll{display:inline-block;position:relative;transition:transform .5s var(--ease)}
+.roll::after{content:attr(data-t);position:absolute;left:0;top:100%}
+a:hover>.roll{transform:translateY(-100%)}
+.nav-apply{font:700 13px/1.25 var(--body);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 -1px 0 #fff;height:1.55em!important}
+.nav-apply .roll::after{top:calc(100% + .3em)}
+.nav-apply:hover .roll{transform:translateY(calc(-100% - .3em))}
+@media (max-width:860px){.nav-links{display:none}}
+
+/* ---------- MASKED TEXT REVEAL ---------- */
+.split .ln{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.split .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.split.in .ln>span{transform:none}
+
+/* ---------- IMAGE REVEAL ---------- */
+.reveal{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.76,0,.24,1)}
+.reveal.in{clip-path:inset(0 0 0 0)}
+.ph:hover img{transform:none}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.hero .hero-still{position:absolute;inset:0;width:100%;height:100%;will-change:transform;transform-origin:50% 30%}
+.hero .hero-still{object-fit:cover;object-position:50% 12%}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:55%;pointer-events:none;background:linear-gradient(to top,var(--bg) 8%,rgba(6,8,11,.55) 45%,transparent)}
+.hero-in{position:absolute;inset:auto 0 0;z-index:2;padding:0 max(24px,calc((100vw - 1240px)/2)) clamp(36px,7vh,80px)}
+.word{font-size:clamp(84px,19.2vw,330px);line-height:.78;display:flex;justify-content:space-between;margin-left:-.04em}
+.word .ln{overflow:hidden;padding-top:.04em}
+.word .ln span{display:block;transform:translateY(105%);transition:transform 1.4s var(--ease);transition-delay:calc(.08s*var(--i))}
+.ready .word .ln span{transform:none}
+.hero-row{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:clamp(20px,3vh,36px);flex-wrap:wrap}
+.hero-line{font-size:clamp(22px,2.2vw,32px);line-height:1.15;max-width:20ch;opacity:0;transform:translateY(20px);transition:1s var(--ease) .9s}
+.hero-line em{color:var(--ice)}
+.hero-row .btn{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) 1.05s,transform 1s var(--ease) 1.05s,box-shadow .35s}
+.ready .hero-line,.ready .hero-row .btn{opacity:1;transform:none}
+.hero-meta{position:absolute;z-index:2;top:50%;right:max(24px,calc((100vw - 1240px)/2));writing-mode:vertical-rl;font:600 11px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:rgba(238,243,247,.6)}
+@media (max-width:700px){.hero-meta{display:none}.hero-row .btn{width:100%;justify-content:center}}
+
+/* hero video (Higgsfield clip) */
+/* triptych: photo | video | photo, all sharp */
+.hero-side,.hero-vid{position:absolute;opacity:0;transition:opacity 1.2s var(--ease);pointer-events:none}
+.hero-side{top:0;bottom:0;width:calc((100% - 100svh*9/16)/2 - 6px);overflow:hidden}
+.hero-side.l{left:0}.hero-side.r{right:0}
+.hero-side img{width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+.hero-side.l img{object-position:50% 20%}.hero-side.r img{object-position:50% 15%}
+.hero.has-video .hero-side{opacity:1}
+.hero-vid{top:0;left:50%;height:100%;aspect-ratio:9/16;transform:translateX(-50%);object-fit:cover}
+.hero.has-video .hero-vid{opacity:1}
+.hero.has-video .hero-still{opacity:0;transition:opacity 1.2s var(--ease)}
+@media (max-width:900px){.hero-vid{left:0;width:100%;transform:none;aspect-ratio:auto}.hero-side{display:none}}
+
+/* ---------- MIRROR ---------- */
+.mirror{height:260vh;position:relative}
+.mirror-pin{position:sticky;top:0;height:100svh;display:grid;align-content:center}
+.mirror p{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:clamp(30px,4.6vw,70px);line-height:1.08;letter-spacing:-.025em;max-width:24ch}
+.mirror .w{color:rgba(238,243,247,.1);transition:color .3s}
+.mirror .w.on{color:var(--ink)}
+.mirror .w.hot.on{color:var(--ice)}
+.mirror .sig{margin-top:40px;font-size:clamp(26px,3vw,44px);opacity:0;transform:translateY(16px);transition:1s var(--ease)}
+.mirror .sig.on{opacity:1;transform:none}
+
+/* ---------- STORY: horizontal scroll ---------- */
+.hs{position:relative}
+.hs-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hs-head{position:absolute;top:96px;left:max(24px,calc((100vw - 1240px)/2));right:max(24px,calc((100vw - 1240px)/2));display:flex;justify-content:space-between;align-items:center;z-index:2}
+.hs-bar{flex:1;height:1px;background:var(--line);margin:0 24px;position:relative}
+.hs-bar i{position:absolute;inset:0;background:var(--ice);transform-origin:left;transform:scaleX(0)}
+.hs-count{font:850 14px/1 var(--display);font-stretch:125%;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.hs-track{display:flex;gap:6vw;padding-left:max(24px,calc((100vw - 1240px)/2));padding-right:12vw;will-change:transform;align-items:center;margin-top:40px}
+.panel{flex:none;width:min(78vw,1080px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.panel-img{position:relative;height:min(66vh,700px);border-radius:4px;overflow:hidden}
+.panel-img .ph{position:absolute;inset:0}
+.panel-img .ph img{width:124%;max-width:none;margin-left:-12%;will-change:transform}
+.panel-big{position:absolute;z-index:-1;left:-2vw;bottom:-10vh;font:850 clamp(140px,22vw,340px)/.8 var(--display);font-stretch:125%;color:transparent;-webkit-text-stroke:1px rgba(169,220,255,.16);pointer-events:none}
+.panel .eyebrow{margin-bottom:20px}
+.panel h3{font-size:clamp(34px,4vw,64px);margin-bottom:22px}
+.panel p{color:#c3ccd5;max-width:40ch;font-size:18px}
+.panel blockquote{margin-top:26px;padding-left:18px;border-left:2px solid var(--ice);font-size:clamp(22px,2vw,30px);line-height:1.25;max-width:24ch}
+.panel .stat{margin-top:30px;display:flex;gap:40px}
+.panel .stat b{display:block;font:850 clamp(36px,4vw,56px)/1 var(--display);font-stretch:125%}
+.panel .stat span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.panel-txt{position:relative;isolation:isolate}
+@media (max-width:860px){
+  .hs{height:auto!important}.hs-pin{position:static;height:auto;overflow:visible;padding:14vh 0 4vh}
+  .hs-head{position:static;margin:0 24px 6vh}
+  .hs-track{flex-direction:column;transform:none!important;padding:0 24px;gap:12vh;margin:0}
+  .panel{width:100%;grid-template-columns:1fr}.panel-img{height:auto;aspect-ratio:4/5}.panel-big{display:none}
+  .panel-img .ph img{width:100%;margin:0;transform:none!important}
+}
+
+/* ---------- MARQUEE ---------- */
+.marq{padding:9vh 0;border-block:1px solid var(--line);overflow:hidden;background:radial-gradient(70% 100% at 50% 0%,rgba(95,183,242,.1),transparent 70%)}
+.marq-row{display:flex;white-space:nowrap;will-change:transform;width:max-content}
+.marq-row span{font:850 clamp(56px,9vw,150px)/1.05 var(--display);font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;padding-right:.4em}
+.marq-row span i{font-style:normal;color:var(--ice)}
+.marq-row.out span{color:transparent;-webkit-text-stroke:1px rgba(238,243,247,.35)}
+
+/* ---------- NUMBERS ---------- */
+.numbers{padding:16vh 0}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.nums div{padding:34px 24px 0 0}
+.nums b{display:block;font:850 clamp(44px,6vw,96px)/1 var(--display);font-stretch:125%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:14px;color:var(--mute);font-size:15px;max-width:22ch}
+@media (max-width:860px){.nums{grid-template-columns:1fr 1fr;row-gap:28px}}
+
+/* ---------- BEFORE / AFTER ---------- */
+.ba{min-height:100svh;display:grid;align-content:center;padding-block:12vh}
+.ba-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);align-items:center}
+.ba h2{font-size:clamp(44px,5.6vw,88px);margin-bottom:24px}
+.ba p{color:#c3ccd5;max-width:38ch}
+.compare{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;touch-action:pan-y;user-select:none;--x:50%}
+.compare .ph{position:absolute;inset:0}
+.compare .after{clip-path:inset(0 0 0 var(--x))}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--ink);transform:translateX(-1px);z-index:3}
+.compare .knob{position:absolute;top:50%;left:var(--x);z-index:4;width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;transform:translate(-50%,-50%);font-weight:700}
+.compare .tag{position:absolute;z-index:3;top:16px;font:700 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;padding:9px 12px;border-radius:999px;background:rgba(6,8,11,.7)}
+.compare .tag.l{left:16px}.compare .tag.r{right:16px;color:var(--ice)}
+@media (max-width:860px){.ba-grid{grid-template-columns:1fr}}
+
+/* ---------- PROGRAM: hover index ---------- */
+.program{padding:18vh 0 14vh}
+.program-top{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:8vh;flex-wrap:wrap}
+.program h2{font-size:clamp(44px,6vw,96px);max-width:12ch}
+.program .lede{color:#c3ccd5;max-width:38ch;font-size:18px}
+.idx{border-top:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:24px;padding:clamp(22px,3.4vh,38px) 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:color .4s,padding .6s var(--ease)}
+.idx a::before{content:"";position:absolute;inset:0;background:var(--ice);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.idx a:hover::before{transform:scaleY(1)}
+.idx a:hover{color:var(--bg);padding-left:24px;padding-right:24px}
+.idx .n{font:850 14px/1 var(--display);font-stretch:125%;letter-spacing:.14em;color:var(--ice);transition:color .4s}
+.idx a:hover .n{color:var(--bg)}
+.idx h3{font:850 clamp(40px,7vw,120px)/.9 var(--display);font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase}
+.idx p{max-width:30ch;color:var(--mute);font-size:16px;text-align:right;transition:color .4s}
+.idx a:hover p{color:var(--bg)}
+.idx .m-img{display:none}
+.float{position:fixed;left:0;top:0;z-index:40;width:clamp(240px,22vw,340px);aspect-ratio:4/5;pointer-events:none;border-radius:4px;overflow:hidden;
+  opacity:0;scale:.6;transition:opacity .4s,scale .5s var(--ease);will-change:transform}
+.float.on{opacity:1;scale:1}
+.float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.float img.on{opacity:1}
+@media (max-width:860px){.idx a{grid-template-columns:1fr;gap:12px}.idx p{text-align:left}.idx .m-img{display:block;position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;margin-top:8px}.float{display:none}}
+
+/* ---------- 90 DAYS ---------- */
+.days{padding:14vh 0}
+.days h2{font-size:clamp(44px,6vw,96px);margin-bottom:9vh;max-width:14ch}
+.track{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.track::before{content:"";position:absolute;top:9px;left:0;right:0;height:1px;background:var(--line)}
+.track .fill{position:absolute;top:9px;left:0;right:0;height:1px;background:var(--ice);transform-origin:left;transform:scaleX(var(--p,0))}
+.step{position:relative;padding-right:32px}
+.step i{display:block;width:19px;height:19px;border-radius:50%;background:var(--bg);border:1px solid var(--ice);margin-bottom:30px;position:relative}
+.step i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ice);transform:scale(0);transition:transform .5s var(--ease)}
+.step.lit i::after{transform:scale(1)}
+.step .eyebrow{margin-bottom:14px;color:var(--mute)}
+.step h3{font-size:clamp(30px,3vw,46px);margin-bottom:14px}
+.step p{color:#c3ccd5;max-width:32ch}
+@media (max-width:860px){.track{grid-template-columns:1fr;gap:44px}.track::before,.track .fill{display:none}.step i::after{transform:scale(1)}}
+
+/* ---------- FIT ---------- */
+.fit{padding:14vh 0}
+.fit h2{font-size:clamp(44px,6vw,96px);margin-bottom:8vh;max-width:15ch}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fit-col{border:1px solid var(--line);border-radius:6px;padding:clamp(24px,3vw,44px)}
+.fit-col.yes{background:linear-gradient(160deg,rgba(169,220,255,.08),transparent 60%);border-color:rgba(169,220,255,.3)}
+.fit-col h3{font:850 14px/1 var(--display);font-stretch:125%;letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px}
+.fit-col.yes h3{color:var(--ice)}.fit-col.no h3{color:var(--mute)}
+.fit-col li{list-style:none;padding:16px 0;border-top:1px solid var(--line);font-size:18px;display:flex;gap:14px}
+.fit-col li::before{content:"✓";color:var(--ice);font-weight:700}
+.fit-col.no li{color:var(--mute)}.fit-col.no li::before{content:"✕";color:var(--mute)}
+@media (max-width:860px){.fit-grid{grid-template-columns:1fr}}
+
+/* ---------- CLOCK ---------- */
+.clock{padding:16vh 0;text-align:center}
+.clock .eyebrow{margin-bottom:28px}
+.clock h2{font-size:clamp(40px,6.4vw,104px);max-width:16ch;margin:0 auto 6vh}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto 7vh;text-align:left}
+.dates div{border:1px solid var(--line);border-radius:6px;padding:28px}
+.dates div:first-child{border-color:rgba(169,220,255,.35);background:rgba(169,220,255,.05)}
+.dates span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.dates b{display:block;font:850 clamp(28px,3.2vw,46px)/1 var(--display);font-stretch:110%}
+.dates div:first-child b{color:var(--ice)}
+.dates p{margin-top:10px;color:var(--mute);font-size:15px}
+@media (max-width:700px){.dates{grid-template-columns:1fr}}
+
+/* ---------- FEED rail ---------- */
+.feed{padding:14vh 0}
+.feed-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:6vh;flex-wrap:wrap}
+.feed h2{font-size:clamp(44px,6vw,96px)}
+.rail{overflow:hidden;touch-action:pan-y;user-select:none}
+.rail-track{display:flex;align-items:flex-start;gap:14px;width:max-content;padding-left:max(24px,calc((100vw - 1240px)/2));will-change:transform}
+.rail .ph{flex:none;width:clamp(240px,24vw,360px);aspect-ratio:4/5;border-radius:4px}
+.rail .ph:nth-child(even){margin-top:8vh}
+.rail img{pointer-events:none;transition:transform .6s var(--ease)}
+.rail.grab img{transform:scale(.94)}
+
+/* ---------- CLOSE ---------- */
+.close{height:100svh;min-height:600px;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden}
+.close .ph{position:absolute;inset:0}
+.close::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:rgba(6,8,11,.55)}
+.close-in{position:relative;z-index:3;width:var(--wrap)}
+.close h2{font-size:clamp(44px,8vw,140px);margin-bottom:24px}
+.close p{font-size:clamp(22px,2.4vw,32px);margin:0 auto 40px;max-width:26ch}
+
+footer{border-top:1px solid var(--line);padding:40px 0}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.foot a{text-decoration:none;color:var(--ink)}.foot a:hover{color:var(--ice)}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  .split .ln>span,.word .ln span,.hero-line,.hero-row .btn{transform:none!important;opacity:1!important}
+  .reveal{clip-path:none!important}.mirror .w{color:var(--ink)}.loader{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-flash" id="flash"></div>
+  <p class="loader-name"><b>Wintr</b><br>The Glow-Up Blueprint</p>
+  <span class="loader-count" id="count">000</span>
+</div>
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Wintr home">WINTR ❄</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#story"><span class="roll" data-t="Story">Story</span></a>
+    <a href="#program"><span class="roll" data-t="Program">Program</span></a>
+    <a href="#fit"><span class="roll" data-t="Who it's for">Who it's for</span></a>
+  </nav>
+  <a class="nav-apply" href="apply.html"><span class="roll" data-t="Apply now">Apply now</span></a>
+</header>
+
+<main id="top">
+  <!-- HERO: liquid photo -->
+  <section class="hero" id="hero" aria-label="Wintr Glow-Up Blueprint">
+    <img class="hero-still" src="photos/hero.jpg" alt="Wintr in the gym" fetchpriority="high">
+    <div class="hero-side l" aria-hidden="true"><img src="photos/pillar-confidence.jpg" alt=""></div>
+    <div class="hero-side r" aria-hidden="true"><img src="photos/hero.jpg" alt=""></div>
+    <video class="hero-vid" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <span class="hero-meta">Est. 2025 — 142K strong</span>
+    <div class="hero-in">
+      <h1 class="display word" aria-label="Wintr"><span class="ln"><span style="--i:0">W</span></span><span class="ln"><span style="--i:1">I</span></span><span class="ln"><span style="--i:2">N</span></span><span class="ln"><span style="--i:3">T</span></span><span class="ln"><span style="--i:4">R</span></span></h1>
+      <div class="hero-row">
+        <p class="hero-line serif">Ninety days to become the version of you <em>you keep promising.</em></p>
+        <a class="btn" href="apply.html" data-cursor="Apply">Apply for the Blueprint <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIRROR -->
+  <section class="mirror" id="mirror" aria-label="Where you are">
+    <div class="mirror-pin"><div class="wrap">
+      <p id="mirrorText">You're working a job that barely covers rent. You go out more than you grow. You save other guys' glow-ups and tell yourself you'll start Monday. You avoid photos. You know you're capable of more and it's starting to hurt.</p>
+      <p class="sig serif" id="mirrorSig">That was me. Almost word for word. — Wintr ❄️</p>
+    </div></div>
+  </section>
+
+  <!-- STORY: horizontal -->
+  <section class="hs" id="story" aria-labelledby="storyH">
+    <div class="hs-pin">
+      <div class="hs-head"><p class="eyebrow" id="storyH">The story</p><div class="hs-bar"><i id="hsBar"></i></div><span class="hs-count" id="hsCount">01 / 04</span></div>
+      <div class="hs-track" id="hsTrack">
+        <article class="panel">
+          <div class="panel-img reveal" data-cursor="2025"><div class="ph" data-slot="before.jpg"><img src="photos/before.jpg" alt="Wintr before the show" data-px></div></div>
+          <div class="panel-txt">
+            <p class="eyebrow">Chapter 01 · Lost</p>
+            <h3 class="display">Full-time job. <br>No direction.</h3>
+            <p>Working a full-time job, barely making it by, partying way too much. The only thing he knew for sure: he loved creating and connecting with people. His posts were pulling a few hundred likes.</p>
+            <blockquote class="serif">"I had no clue where life was taking me."</blockquote></div>
+        </article>
+        <article class="panel">
+          <div class="panel-img reveal" data-cursor="2026"><div class="ph" data-slot="show.jpg"><img src="photos/show.jpg" alt="Wintr on House of Feelings" data-px></div></div>
+          <div class="panel-txt">
+            <p class="eyebrow">Chapter 02 · The bet</p>
+            <h3 class="display">One skit. <br>One flight.</h3>
+            <p>Jimmy Zhang reacted to one of his skits. He applied for a show he'd never even watched, got the interview, got flown out, and came on as "the player." Then he watched himself back.</p>
+            <blockquote class="serif">"Watching myself back forced me to grow."</blockquote></div>
+        </article>
+        <article class="panel">
+          <div class="panel-img reveal" data-cursor="China"><div class="ph" data-slot="china.jpg"><img src="photos/china.jpg" alt="Wintr in China" data-px></div></div>
+          <div class="panel-txt">
+            <p class="eyebrow">Chapter 03 · Momentum</p>
+            <h3 class="display">Shanghai. <br>Vegas. <br>Red carpets.</h3>
+            <p>A music video shot in China. Nights in Shanghai and Chongqing. His first EDC Las Vegas. Calvin Klein. Editorials. Same guy — different standards.</p>
+            <div class="stat"><div><b>26.6K</b><span>likes, one post</span></div><div><b>142K</b><span>followers</span></div></div></div>
+        </article>
+        <article class="panel">
+          <div class="panel-img reveal" data-cursor="Now"><div class="ph" data-slot="now.jpg"><img src="photos/now.jpg" alt="Wintr today" data-px></div></div>
+          <div class="panel-txt">
+            <p class="eyebrow">Chapter 04 · The blueprint</p>
+            <h3 class="display">Now he's <br>handing it over.</h3>
+            <p>Everything that rebuilt him — the body, the skin, the grooming, the way he walks into a room — turned into a 90-day system. Built for the guy who's where he was.</p>
+            <blockquote class="serif">"Everything and anything is possible. I'm the proof."</blockquote></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marq" id="marq" aria-label="Highlights">
+    <div class="marq-row" data-marq="1"><span>142K followers <i>❄</i> Shanghai <i>❄</i> EDC Vegas <i>❄</i> Calvin Klein <i>❄</i> Red carpets <i>❄</i></span><span aria-hidden="true">142K followers <i>❄</i> Shanghai <i>❄</i> EDC Vegas <i>❄</i> Calvin Klein <i>❄</i> Red carpets <i>❄</i></span></div>
+    <div class="marq-row out" data-marq="-1" aria-hidden="true"><span>Physique — Skin — Grooming — Confidence — Style — </span><span>Physique — Skin — Grooming — Confidence — Style — </span></div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="numbers" aria-labelledby="numH"><div class="wrap">
+    <p class="eyebrow" id="numH" style="margin-bottom:5vh">The receipts are public</p>
+    <div class="nums">
+      <div><b data-count="142" data-suffix="K">0</b><span>people following the glow-up</span></div>
+      <div><b data-count="300" data-prefix="~">0</b><span>likes a post, fall 2025</span></div>
+      <div><b data-count="26.6" data-dec="1" data-suffix="K">0</b><span>likes on a single post, 2026</span></div>
+      <div><b data-count="90">0</b><span>days in the Blueprint</span></div>
+    </div>
+  </div></section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="ba" aria-labelledby="baH"><div class="wrap ba-grid">
+    <div>
+      <h2 class="display split" id="baH">Same guy. New standard.</h2>
+      <p>He didn't get a new face or get lucky. He trained, took care of his skin, wore clothes that fit, and stopped waiting for the right time.</p>
+    </div>
+    <div class="compare reveal" id="compare" data-cursor="Drag" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+      <div class="ph" data-slot="progress-before.jpg"><img src="photos/progress-before.jpg" alt="Wintr before" draggable="false"></div>
+      <div class="ph after" data-slot="progress-after.jpg"><img src="photos/progress-after.jpg" alt="Wintr after" draggable="false"></div>
+      <span class="tag l">Before</span><span class="tag r">After</span>
+      <div class="bar"></div><div class="knob" aria-hidden="true">⇆</div>
+    </div>
+  </div></section>
+
+  <!-- PROGRAM: hover index -->
+  <section class="program" id="program" aria-labelledby="progH"><div class="wrap">
+    <div class="program-top">
+      <div><h2 class="display split" id="progH">The three things we rebuild</h2></div>
+      <p class="lede">A guided three-month program, built around you from your application. You pick where it starts — we fix all three by the end.</p>
+    </div>
+    <div class="idx" id="idx">
+      <a href="apply.html?focus=physique" data-img="photos/pillar-body.jpg" data-cursor="Start"><span class="n">01</span><h3>Physique</h3><p>Training and eating for the frame you actually want — not a plan you'll quit by week three.</p><div class="m-img ph"><img src="photos/pillar-body.jpg" alt="" loading="lazy"></div></a>
+      <a href="apply.html?focus=skin" data-img="photos/pillar-skin.jpg" data-cursor="Start"><span class="n">02</span><h3>Skin &amp; grooming</h3><p>Skin, hair, grooming and the details people notice before you say a word.</p><div class="m-img ph"><img src="photos/pillar-skin.jpg" alt="" loading="lazy"></div></a>
+      <a href="apply.html?focus=confidence" data-img="photos/pillar-confidence.jpg" data-cursor="Start"><span class="n">03</span><h3>Confidence</h3><p>How you dress, carry yourself and talk to people. The part the show taught him the hard way.</p><div class="m-img ph"><img src="photos/pillar-confidence.jpg" alt="" loading="lazy"></div></a>
+    </div>
+  </div>
+  <div class="float" id="float" aria-hidden="true"></div>
+  </section>
+
+  <!-- 90 DAYS -->
+  <section class="days" id="days" aria-labelledby="daysH"><div class="wrap">
+    <h2 class="display split" id="daysH">How the 90 days run</h2>
+    <div class="track" id="track"><span class="fill"></span>
+      <div class="step"><i></i><p class="eyebrow">Days 1–30</p><h3 class="display">Reset</h3><p>Your plan, built from your application. Habits, training, skincare and style baseline locked in.</p></div>
+      <div class="step"><i></i><p class="eyebrow">Days 31–60</p><h3 class="display">Build</h3><p>The work compounds. Check-ins keep you honest, the plan adjusts as your body and face change.</p></div>
+      <div class="step"><i></i><p class="eyebrow">Days 61–90</p><h3 class="display">Become</h3><p>New photos. New fit. The version of you that walks into a room differently — and stays that way.</p></div>
+    </div>
+  </div></section>
+
+  <!-- FIT -->
+  <section class="fit" id="fit" aria-labelledby="fitH"><div class="wrap">
+    <h2 class="display split" id="fitH">This isn't for everyone.</h2>
+    <div class="fit-grid">
+      <div class="fit-col yes"><h3>Apply if</h3><ul>
+        <li>You're 18 or older and done waiting on "Monday"</li>
+        <li>You'll follow a plan even on the days you don't feel it</li>
+        <li>You're ready to invest in yourself, upfront</li>
+        <li>You want someone to tell you exactly what to do</li>
+      </ul></div>
+      <div class="fit-col no"><h3>Don't apply if</h3><ul>
+        <li>You're looking for free advice</li>
+        <li>You want a shortcut, a pill or a filter</li>
+        <li>Paying would put rent or bills at risk</li>
+        <li>You'll start "when things calm down"</li>
+      </ul></div>
+    </div>
+  </div></section>
+
+  <!-- CLOCK -->
+  <section class="clock" aria-labelledby="clockH"><div class="wrap">
+    <h2 class="display split" id="clockH">The 90 days pass either way.</h2>
+    <div class="dates">
+      <div><span>Start today, you're done on</span><b id="dNow">—</b><p>New photos by then.</p></div>
+      <div><span>Wait "until next month," you're done on</span><b id="dLater">—</b><p>Same 90 days. Just later. Same you, until then.</p></div>
+    </div>
+    <a class="btn" href="apply.html">Start my application <span class="arr">→</span></a>
+  </div></section>
+
+  <!-- FEED -->
+  <section class="feed" aria-labelledby="feedH">
+    <div class="wrap feed-top"><h2 class="display split" id="feedH">Life since.</h2>
+      <a class="btn ghost" href="https://www.instagram.com/wintrskyes/" target="_blank" rel="noopener">Follow @wintrskyes <span class="arr">↗</span></a></div>
+    <div class="rail" id="rail" data-cursor="Drag"><div class="rail-track" id="railTrack">
+      <div class="ph"><img src="photos/g1.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+      <div class="ph"><img src="photos/g2.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+      <div class="ph"><img src="photos/g3.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+      <div class="ph"><img src="photos/g4.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+      <div class="ph"><img src="photos/g5.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+      <div class="ph"><img src="photos/g6.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+      <div class="ph"><img src="photos/g7.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+      <div class="ph"><img src="photos/g8.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+      <div class="ph"><img src="photos/g9.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+      <div class="ph"><img src="photos/g10.jpg" alt="Wintr" loading="lazy" draggable="false"></div>
+    </div></div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close" id="close" aria-labelledby="closeH">
+    <div class="ph"><img src="photos/close.jpg" alt="Wintr" loading="lazy"></div>
+    <div class="close-in">
+      <h2 class="display split" id="closeH">Your before photo</h2>
+      <p class="serif">is being taken right now. Make it the last one.</p>
+      <a class="btn" href="apply.html" data-cursor="Apply">Apply for the Blueprint <span class="arr">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot">
+  <span>© <span id="yr"></span> Wintr · The Glow-Up Blueprint</span>
+  <nav aria-label="Social">
+    <a href="https://www.instagram.com/wintrskyes/" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:wintr@starlinemgmt.com">Business: wintr@starlinemgmt.com</a>
+  </nav>
+</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
