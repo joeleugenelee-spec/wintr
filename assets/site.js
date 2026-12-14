@@ -152,6 +152,9 @@ const co = new IntersectionObserver(es => es.forEach(e => {
 $$('[data-count]').forEach(el => co.observe(el));
 
 /* ---------- before / after ---------- */
+// shown only once both progress photos exist
+Promise.all(['photos/progress-before.jpg','photos/progress-after.jpg'].map(u => fetch(u, { method: 'HEAD' }).then(r => r.ok).catch(() => false)))
+  .then(ok => { if (ok.every(Boolean)) { $('#ba').hidden = false; layout(); } });
 const cmp = watch($('#compare'));
 (() => {
   let on = false;
